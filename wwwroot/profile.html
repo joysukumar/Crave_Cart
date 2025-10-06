@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Profile - Crave Cart</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">🥗 Crave Cart</div>
+        <div>
+            <a href="restaurant.html">🏠 Home</a>
+            <a href="cart.html" id="cart-link" data-count="0">🛒 Cart</a>
+            <a href="#" id="logout-btn">🚪 Logout</a>
+        </div>
+    </div>
+
+    <h1>User Profile</h1>
+
+    <div id="profile-container">
+        <div id="address-block" class="card">
+            <h3>Saved Addresses</h3>
+            <div id="address-list1">
+                <!-- Example Address Card -->
+                <div class="address-card1">
+                    <div class="address-text1">
+                        <p>123 Main Street</p>
+                        <p>City, State - 123456</p>
+                    </div>
+                </div>
+                <div class="address-card1">
+                    <div class="address-text1">
+                        <p>456 Park Avenue</p>
+                        <p>City, State - 654321</p>
+                    </div>
+                </div>
+            </div>
+            <button id="add-address" onclick="addNewAddress()">Add New Address</button>
+        </div>
+    </div>
+
+
+
+
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const userId = getCurrentUserId();
+            if (userId) {
+                renderAddress(userId);
+            } else {
+                alert('User not logged in!');
+            }
+        });
+
+
+    </script>
+    <script>
+
+    </script>
+</body>
+</html>

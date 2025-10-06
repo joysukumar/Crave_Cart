@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cart - Crave Cart</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div>🥗 Crave Cart</div>
+        <div>
+            <a href="restaurant.html">🏠 Home</a>
+            <a href="Profile.html">👤 Profile</a>
+        </div>
+    </div>
+
+
+    <h1>Your Cart</h1>
+    <div id="cart-list"></div>
+
+    <div id="address-block1" class="card">
+        <h3>Saved Addresses</h3>
+        <div id="address-list">
+            <!-- Example Address Card -->
+            <div class="address-card">
+                <div class="address-select">
+                    <input type="radio" name="selectedAddress" id="address1" value="1">
+                </div>
+                <div class="address-text">
+                    <p>123 Main Street</p>
+                    <p>City, State - 123456</p>
+                </div>
+            </div>
+        </div>
+        <button id="add-address" onclick="addNewAddress1()">Add New Address</button>
+    </div>
+    </br>
+    <button id="place-order" onclick="checkout()">Place Order</button>
+    <script src="js/main.js"></script>
+    <script>
+        renderCart();
+    </script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const userId = getCurrentUserId();
+            if (userId) {
+                renderAddresses(userId).then(() => {
+                    // Attach listener AFTER addresses are loaded
+                    document.querySelectorAll('.address-card input[type="radio"]').forEach(radio => {
+                        radio.addEventListener('change', function () {
+                            document.querySelectorAll('.address-card').forEach(r => r.classList.remove('selected'));
+                            if (this.checked) {
+                                this.closest('.address-card').classList.add('selected');
+                                localStorage.setItem('selectedAddressId', this.value);
+                            }
+                        });
+                    });
+                });
+            } else {
+                alert('User not logged in!');
+            }
+        });
+    </script>
+</body>
+</html>

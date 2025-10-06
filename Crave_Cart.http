@@ -1,0 +1,6 @@
+@Crave_Cart_HostAddress = http://localhost:5272
+
+GET {{Crave_Cart_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
